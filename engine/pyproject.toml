@@ -1,0 +1,41 @@
+[project]
+name = "tweakingface-engine"
+version = "1.0.0"
+description = "Python engine of TweakingFace: modify local open-weight LLMs."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "pydantic>=2",
+  "huggingface_hub>=0.23",
+  "safetensors>=0.4",
+  "numpy",
+  "torch",
+  "transformers>=4.44",
+  "accelerate",
+  "peft",
+  "trl",
+  "datasets",
+  "gguf",
+  "sse-starlette",
+  "httpx",
+  "mlx; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "mlx-lm; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx"]
+
+[project.scripts]
+tweakingface-engine = "tweakingface_engine.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tweakingface_engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+# Build outputs
+build/
+app/.build/
+*.xcodeproj/xcuserdata/
+
+# Python
+engine/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Generated icon set (rebuilt by assets/icon/make_icon.py)
+assets/icon/AppIcon.iconset/
+
+# macOS
+.DS_Store
