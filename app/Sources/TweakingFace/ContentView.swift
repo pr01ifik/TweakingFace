@@ -150,7 +150,7 @@ struct StatusBar: View {
             }
             Text(text).font(.system(size: 11.5)).foregroundStyle(Theme.text).lineLimit(1)
             if engine.state == .ready, let h = engine.health {
-                Text("v\(h.version) · \(h.device) · :\(engine.port)")
+                Text("v\(h.version) · \(h.device) · :" + String(engine.port))
                     .font(.system(size: 11, design: .monospaced)).foregroundStyle(Theme.text3)
             }
             Spacer()

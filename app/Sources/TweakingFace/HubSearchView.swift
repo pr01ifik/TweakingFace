@@ -289,6 +289,7 @@ private struct HubDetailContent: View {
     let detail: HubModelDetail
     @State private var variantId: String?
     @State private var copied = false
+    @State private var showVariants = false
 
     private var m: HubModel { detail.model }
     private var variant: HubVariant? {
@@ -421,15 +422,7 @@ private struct HubDetailContent: View {
     }
 
     private func variantMenu(_ v: HubVariant) -> some View {
-        Menu {
-            ForEach(detail.variants) { o in
-                Button {
-                    variantId = o.id
-                } label: {
-                    Text("\(o.format.uppercased())  \(variantLabel(o))" + (o.recommended ? " ★" : "") + (o.fits ? "" : " ⚠︎"))
-                }
-            }
-        } label: {
+        Button { showVariants.toggle() } label: {
             HStack(spacing: 10) {
                 TFFormatBadge(format: v.format)
                 Text(v.label).font(.system(size: 13.5, weight: .semibold)).lineLimit(1)
@@ -446,8 +439,30 @@ private struct HubDetailContent: View {
             .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).stroke(Theme.stroke))
             .contentShape(Rectangle())
         }
-        .menuStyle(.borderlessButton)
-        .menuIndicator(.hidden)
+        .buttonStyle(.plain)
+        .popover(isPresented: $showVariants, arrowEdge: .bottom) {
+            ScrollView {
+                VStack(spacing: 2) {
+                    ForEach(detail.variants) { o in
+                        TFSelectableRow(selected: o.id == v.id, action: { variantId = o.id; showVariants = false }) {
+                            TFFormatBadge(format: o.format)
+                            Text(o.label).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                            if let q = o.quantization, !q.isEmpty, q != o.label {
+                                Text(q).font(.system(size: 11.5, design: .monospaced)).opacity(0.7)
+                            }
+                            if o.recommended { Image(systemName: "star.fill").font(.system(size: 10)).foregroundStyle(Theme.amber) }
+                            Spacer(minLength: 16)
+                            Image(systemName: o.fits ? "checkmark.circle" : "exclamationmark.triangle.fill")
+                                .font(.system(size: 11)).foregroundStyle(o.fits ? Theme.green : Theme.orange)
+                            Text(formatBytes(o.sizeBytes)).font(.system(size: 12, design: .monospaced)).opacity(0.8)
+                        }
+                    }
+                }
+                .padding(6)
+            }
+            .frame(width: 420, height: min(CGFloat(detail.variants.count) * 38 + 14, 360))
+            .background(Theme.panel)
+        }
     }
 
     @ViewBuilder

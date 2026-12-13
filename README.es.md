@@ -10,6 +10,23 @@ TweakingFace es una aplicación nativa para macOS que permite modificar modelos 
 
 La interfaz está disponible en inglés, francés y español.
 
+## Capturas de pantalla
+
+<p align="center">
+  <img src="docs/screenshots/model-search.png" alt="Buscar modelos: explorar y descargar desde Hugging Face" width="900"><br>
+  <em>Buscar modelos: explorar y descargar desde Hugging Face</em>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/library.png" alt="Biblioteca: todos tus modelos locales, modificables con un clic" width="900"><br>
+  <em>Biblioteca: todos tus modelos locales, modificables con un clic</em>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/abliteration.png" alt="Ajustes de abliteración" width="900"><br>
+  <em>Ajustes de abliteración</em>
+</p>
+
 ## Funcionalidades
 
 - **Ablitación**: elimina de los pesos la dirección responsable de las negativas, para que el modelo responda a un abanico más amplio de peticiones.

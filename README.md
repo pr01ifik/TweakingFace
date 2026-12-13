@@ -10,6 +10,23 @@ TweakingFace is a native macOS app for reshaping **local** large language models
 
 The interface is available in English, French and Spanish.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/model-search.png" alt="Model Search: browse and download from Hugging Face" width="900"><br>
+  <em>Model Search: browse and download from Hugging Face</em>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/library.png" alt="Library: every local model, one click to modify it" width="900"><br>
+  <em>Library: every local model, one click to modify it</em>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/abliteration.png" alt="Abliteration settings" width="900"><br>
+  <em>Abliteration settings</em>
+</p>
+
 ## Features
 
 - **Abliteration**: remove a refusal direction from the weights so the model answers a wider range of requests.
