@@ -1,6 +1,10 @@
 [English](README.md) · [Français](README.fr.md) · **Español**
 
-# TweakingFace
+<p align="center">
+  <img src="assets/icon/icon_1024.png" alt="TweakingFace" width="180">
+</p>
+
+<h1 align="center">TweakingFace</h1>
 
 TweakingFace es una aplicación nativa para macOS que permite modificar modelos de lenguaje grandes **locales**. Elige un modelo que ya tienes, cambia su comportamiento y compara el resultado con el original en un chat lado a lado, todo en tu Mac.
 
